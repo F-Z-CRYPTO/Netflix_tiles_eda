@@ -19,7 +19,7 @@ st.set_page_config(page_title="Netflix EDA Dashboard", layout="wide")
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv("Data/netflix_titles.csv")
+    df = pd.read_csv("netflix_titles.csv")
     df["director"] = df["director"].fillna("Unknown")
     df["cast"] = df["cast"].fillna("Unknown")
     df["country"] = df["country"].fillna("Unknown")
@@ -96,3 +96,5 @@ else:
 
     with st.expander("View Filtered Raw Data"):
         st.dataframe(filtered_df.drop(columns=["duration_value"]), use_container_width=True)
+
+
